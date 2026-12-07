@@ -23,25 +23,15 @@ A macOS, iPadOS, and iPhone application for editing patches for the Roland GR-55
 | **Recommended** | 26+ | arm64 | [Latest release](https://github.com/CASouthEast/GR55ConfiguratorReleases/releases/latest) |
 | **Sequoia / Intel** | 15.7+ | universal (`arm64` + `x86_64`) | [v0.8.89-x86](https://github.com/CASouthEast/GR55ConfiguratorReleases/releases/tag/v0.8.89-x86) · [DMG](https://github.com/CASouthEast/GR55ConfiguratorReleases/releases/download/v0.8.89-x86/GR55Configurator-0.8.89-x86-11853.dmg) |
 
-### Building from source (iOS / iPadOS)
+### Building from source (iOS / iPadOS) - NOT AVAILABLE YET
 
 | Target OS | Checkout branch |
 |-----------|-----------------|
-| iOS / iPadOS **26+** | [`main`](https://github.com/CASouthEast/GR55Configurator/tree/main) |
-| iOS / iPadOS **18.7+** (legacy) | [`SequoiaEra`](https://github.com/CASouthEast/GR55Configurator/tree/SequoiaEra) |
+| iOS / iPadOS **26+** | [`main`](https://github.com/CASouthEast/GR55ConfiguratorReleases/tree/main) |
+| iOS / iPadOS **18.7+** (legacy) | [`SequoiaEra`](https://github.com/CASouthEast/GR55ConfiguratorReleases/tree/SequoiaEra) |
 <!-- GR55_DOWNLOADS_END -->
 
 ## Features
-
-### iPhone (minimal shell)
-
-*   **Liquid-glass bottom tabs** — Display · Editor · Tree · FCB Grid; Settings via the gear; tab bar minimizes on scroll for Tree/FCB
-*   **Display (landscape)** — Scaled HW LCD with vertical chrome **MIDI · EDIT · EXIT · WRITE**; Select Patch (keyboard stays folded until you tap Search); pinch-to-zoom LCD; rotate hint in portrait
-*   **Editor (landscape)** — Full-bleed Edit LCD, PAGE ◀/▶, mod-wheel, EXIT / WRITE; edit session starts only while the Editor tab is selected (rotation does not steal Display into edit)
-*   **Tree** — Configuration tree in portrait or landscape
-*   **FCB Preset Grid** — Same grid as Mac/iPad; retrieves a device dump on first visit; compact numeric pad for PC/CC/Note/SW; name/comment use the system keyboard in portrait only (landscape uses Paste / Clear / Done — no QWERTY)
-*   **Settings** — GR-55 MIDI in/out + Bluetooth MIDI (WIDI), Load USER Patches, FCB ports + retrieve/write, MIDI controller input, import of a Mac/iPad **MIDI map + embedded FCB setup** (`HWMIDIMapDocument` v2)
-*   **Not on iPhone (yet)** — Full GR55 chassis, Patch Editor cards, Library, Looper, Help, Assign Catalog Map, SysEx Debug, FCB Library / full FCB suite
 
 ### Core Capabilities
 
@@ -140,6 +130,17 @@ A macOS, iPadOS, and iPhone application for editing patches for the Roland GR-55
 *   Status bar, responsive scaling, smooth animations
 *   Sidebar Text / Icons density toggle (Mac / iPad)
 *   iPhone: tap-only chrome controls (slides across EDIT/EXIT ignored), pinch-zoom LCD, landscape-safe keyboards for FCB and Select Patch
+
+### iPhone (minimal shell)
+
+*   **Liquid-glass bottom tabs** — Display · Editor · Tree · FCB Grid; Settings via the gear; tab bar minimizes on scroll for Tree/FCB
+*   **Display (landscape)** — Scaled HW LCD with vertical chrome **MIDI · EDIT · EXIT · WRITE**; Select Patch (keyboard stays folded until you tap Search); pinch-to-zoom LCD; rotate hint in portrait
+*   **Editor (landscape)** — Full-bleed Edit LCD, PAGE ◀/▶, mod-wheel, EXIT / WRITE; edit session starts only while the Editor tab is selected (rotation does not steal Display into edit)
+*   **Tree** — Configuration tree in portrait or landscape
+*   **FCB Preset Grid** — Same grid as Mac/iPad; retrieves a device dump on first visit; compact numeric pad for PC/CC/Note/SW; name/comment use the system keyboard in portrait only (landscape uses Paste / Clear / Done — no QWERTY)
+*   **Settings** — GR-55 MIDI in/out + Bluetooth MIDI (WIDI), Load USER Patches, FCB ports + retrieve/write, MIDI controller input, import of a Mac/iPad **MIDI map + embedded FCB setup** (`HWMIDIMapDocument` v2)
+*   **Not on iPhone (yet)** — Full GR55 chassis, Patch Editor cards, Library, Looper, Help, Assign Catalog Map, SysEx Debug, FCB Library / full FCB suite
+
 
 ## Technology
 
