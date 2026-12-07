@@ -21,7 +21,7 @@ A macOS, iPadOS, and iPhone application for editing patches for the Roland GR-55
 | Build | macOS | Arch | Latest package |
 |-------|-------|------|----------------|
 | **Recommended** | 26+ | arm64 | [Latest release](https://github.com/CASouthEast/GR55ConfiguratorReleases/releases/latest) |
-| **Sequoia / Intel** | 15.7+ | universal (`arm64` + `x86_64`) | *Pending first `-x86` publish* |
+| **Sequoia / Intel** | 15.7+ | universal (`arm64` + `x86_64`) | [v0.8.89-x86](https://github.com/CASouthEast/GR55ConfiguratorReleases/releases/tag/v0.8.89-x86) · [DMG](https://github.com/CASouthEast/GR55ConfiguratorReleases/releases/download/v0.8.89-x86/GR55Configurator-0.8.89-x86-11853.dmg) |
 
 ### Building from source (iOS / iPadOS)
 
