@@ -1,6 +1,6 @@
 # GR55Configurator
 
-A macOS and iPadOS application for editing patches for the Roland GR-55 guitar synthesizer, with first-class support for the Behringer FCB1010 MIDI foot controller. The app provides a visual hardware emulation, a card-based patch editor, a hierarchical parameter tree, a local patch library, and SysEx debugging tools.
+A macOS, iPadOS, and iPhone application for editing patches for the Roland GR-55 guitar synthesizer, with first-class support for the Behringer FCB1010 MIDI foot controller. On Mac and iPad the app provides the full visual hardware emulation, card-based patch editor, hierarchical parameter tree, local patch library, and SysEx debugging tools. On iPhone it ships a focused landscape Display / Editor shell plus Tree, FCB Preset Grid, and essential Settings.
 
 <p align="center">
   <img src="Docs/GR55Configurator_Mac_Box.png" alt="GR55Configurator UI" width="750">
@@ -16,6 +16,16 @@ A macOS and iPadOS application for editing patches for the Roland GR-55 guitar s
 4. Confirm with your password / Touch ID if prompted.
 
 ## Features
+
+### iPhone (minimal shell)
+
+*   **Liquid-glass bottom tabs** — Display · Editor · Tree · FCB Grid; Settings via the gear; tab bar minimizes on scroll for Tree/FCB
+*   **Display (landscape)** — Scaled HW LCD with vertical chrome **MIDI · EDIT · EXIT · WRITE**; Select Patch (keyboard stays folded until you tap Search); pinch-to-zoom LCD; rotate hint in portrait
+*   **Editor (landscape)** — Full-bleed Edit LCD, PAGE ◀/▶, mod-wheel, EXIT / WRITE; edit session starts only while the Editor tab is selected (rotation does not steal Display into edit)
+*   **Tree** — Configuration tree in portrait or landscape
+*   **FCB Preset Grid** — Same grid as Mac/iPad; retrieves a device dump on first visit; compact numeric pad for PC/CC/Note/SW; name/comment use the system keyboard in portrait only (landscape uses Paste / Clear / Done — no QWERTY)
+*   **Settings** — GR-55 MIDI in/out + Bluetooth MIDI (WIDI), Load USER Patches, FCB ports + retrieve/write, MIDI controller input, import of a Mac/iPad **MIDI map + embedded FCB setup** (`HWMIDIMapDocument` v2)
+*   **Not on iPhone (yet)** — Full GR55 chassis, Patch Editor cards, Library, Looper, Help, Assign Catalog Map, SysEx Debug, FCB Library / full FCB suite
 
 ### Core Capabilities
 
@@ -37,12 +47,12 @@ A macOS and iPadOS application for editing patches for the Roland GR-55 guitar s
         *   **Glass header bar** — IN/OUT peak meters, live 1–4 beat / BAR readout, patch **BPM** (− / tap-edit / +, locked while transport is active), metronome **CLICK**, audio I/O status badge (tap for routing inspector), gear settings, and route refresh
         *   **2×2 track cards** (rose / teal / blue / purple) with waveform + playhead; contextual **REC → DUB → PLAY** primary and **STOP / CLEAR** secondary per track; 1-bar quantized count-in before record/overdub
         *   **macOS monitoring** — Direct Monitor forced OFF during record/overdub and OUT/THRU tests (restored after) with dry USB through-monitor; loop playback always returns on USB. **iOS** keeps GR-55 Direct Monitor ON and never through-monitors live input (hardware monitors)
-        *   Bind the duplex device under **Settings → Looper Audio I/O** (also via the looper gear); OUT TEST / THRU TEST live there. MIDI-learn CC under **Settings → HW MIDI → Looper**
+        *   Bind the duplex device under **Settings → Connections → Looper Audio I/O** (also via the looper gear); OUT TEST / THRU TEST live there. MIDI-learn CC under **Settings → MIDI Mapping → Looper**
     *   **WRITE screen** (Owner’s Manual p.60 style) — PAGE tabs **WRITE / EXCHANGE / INITIALIZE**; dial or patch picker for USER destination; inline rename on WRITE; **WRITE** = YES, **EXIT** = cancel back to normal Display (not Edit)
         *   WRITE: temp-area dump → rebase onto USER slot → EXECUTE / COMPLETE; name injected at Common +0x01
         *   EXCHANGE: swap two USER blots (one EXECUTE per destination), then refresh display-list and pedal labels
-        *   INITIALIZE: capture-faithful “Init Patch” image (`Docs/Init00.syx` / template) written to the chosen USER slot
-        *   After success, Level‑1 names (patch selector + foot-pedal labels) and LCD name stay in sync via `UserPatchWriteCoordinator`
+        *   INITIALIZE: capture-faithful “Init Patch” image written to the chosen USER slot
+        *   After success, Level‑1 names (patch selector + foot-pedal labels) and LCD name stay in sync
     *   Collapsible configuration tree beside the chassis
 
 *   **Patch Editor:** Comprehensive patch editing interface
@@ -52,22 +62,24 @@ A macOS and iPadOS application for editing patches for the Roland GR-55 guitar s
     *   **Configurable card parameters** (Settings → Card Parameters) shared with HW hover cards
     *   Effects grid with on/off status
     *   Collapsible configuration tree with **inline edit mode** (numeric / on-off / enum editors writing over MIDI)
-    *   Legacy name-based UI snapshot save/load remains on the editor; primary persistence is the Library tab
+    *   **Snapshots** — toolbar Save / Load on the Patch Editor; stored as **Full Patch** under bank **SNAPSHOT** with a numeric id (e.g. `SNAPSHOT 01-1`); save never WRITEs a USER slot; Load applies to the temporary area only
 
 *   **Patch Library, Search & Presets:** Local library of patches and reusable components
     *   **Configuration Library** — Browse, search, and filter saved configurations with grid/list modes, richer card headers (type/ID + name) and detail bodies, save/load/delete, favorites, and hash-based duplicate detection
+    *   **Type filter** — Favorites / Full Patch then HW order: Modeling → PCM1/2 → Amp → NS → MOD → MFX → Chorus → Delay → Reverb → EQ → Assigns
+    *   **Style filter** — LEAD / RHYTHM / OTHER / USER / **SNAPSHOT**
     *   **Configurations vs Hardware Patches** — Toggle between saved configurations and the searchable live name list (browse-only; apply patches via Apply to Device from a saved configuration)
-    *   **Patch Search** — Hardware View Select Patch and Library search by name, sound style (LEAD/RHYTHM/OTHER/USER), bank identifier (e.g. `15-2`), or full label, with an LRU query cache
+    *   **Patch Search** — Hardware View Select Patch and Library search by name, sound style (LEAD/RHYTHM/OTHER/USER/SNAPSHOT), bank identifier (e.g. `15-2`), or full label, with an LRU query cache
     *   **Patch Name Map** — Factory names from JSON plus USER names via MIDI, cached to disk (24 hours); Settings → **Load USER Patches from Device** refreshes all 297 USER names
     *   **Factory Presets** — Load factory preset names and full patch details from the device with progress reporting
     *   **Auto-persist** — Patch data can be captured into the library as the device patch changes
     *   **Component Extraction** — Extract MFX, MOD, PCM 1/2, Amp, Chorus, Delay, Reverb, EQ, NS, Modeling, Assigns (with auto-generated descriptions) when loading/importing presets
     *   **Rebuild Library from SysEx** — Offline reparse of stored SysEx into JSON + component catalog without reloading from the device
-    *   **Compare** — Always show Current Device + the open library item; optionally add a **Second Library** column; synced expand/collapse; **Difference Summary** of differing leaves; with three columns, pick which pair drives highlights/summary
+    *   **Compare** — Always show Current Device + the open library item; optionally add a **Second Library** column; synced expand/collapse; **Difference Summary** of differing leaves; with three columns, pick which pair drives highlights/summary. Assign components focus the selected slot on the library side while Current keeps Assign 1–8
     *   **Select / Active (full patches)** — Audition a compare column onto the GR-55 temporary area; **Active** marks what is sounding; Current stays a frozen snapshot of the working current; **Select Current** restores it. Leaving compare does **not** restore the device (so Applied changes remain for HW WRITE or further Applies)
     *   **Apply to Device** — Push a saved component into the live temporary patch (only while Current is Active — not onto an auditioned library full patch)
     *   **Version History** — Optional snapshots per configuration with restore (toggle in Settings)
-    *   **Import/Export** — JSON, ZIP, and SysEx recovery dumps
+    *   **Import/Export** — JSON, ZIP, and SysEx recovery dumps; after file pick, choose destination: Load into current / Save as SNAPSHOT / Overwrite USER in Library; identical hashes are refused on SNAPSHOT save; Copy creates a SNAPSHOT-bank item with reference linkage
     *   **CloudKit Sharing** — Share UI stub / infrastructure present; CloudKit path currently disabled
 
 *   **Hierarchical TreeView:** Complete patch structure visualization (Patch Editor, Hardware View, Library detail)
@@ -76,67 +88,77 @@ A macOS and iPadOS application for editing patches for the Roland GR-55 guitar s
     *   View Only / Editing toggle with type-specific inline editors (live trees only; library browse is read-only)
     *   Visual status indicators and monospaced value display
     *   Library compare mode with variance highlighting
+    *   **Stored vs sounding:** Tree and HW Edit show **stored** switch bits; Patch Editor cards / STRUCT / LEDs may overlay sounding state (CTL/EXP TONE SW) so the UI matches what is actually sounding
 
-*   **Unified Parameter Catalog:** `SharedParamCatalog` / `SharedParamAccessors` load definitions from `Data/*.json` and drive hardware edit menus, tree editors, patch cards, and hover cards from one source of truth (see `Docs/HWEditParamConflicts.md` for known JSON vs legacy conflicts)
+*   **Unified Parameter Catalog:** Shared parameter definitions drive hardware edit menus, tree editors, patch cards, and hover cards from one source of truth
 
 *   **Sound Source Configuration:** COSM Guitar/Bass modeling, two PCM synth tones (TVF/TVA/pitch/LFO/string levels/portamento), and Normal Guitar Pickup routing
 
 *   **Effects Editing:** Pre-amp / amp sim, MOD (14 types), MFX (20 types), Delay, Reverb, Chorus, EQ, Noise Suppressor
 
 *   **Control Assignments:** 8 Assign controllers, CTL, Expression, GK volume and switches
-    *   **Readable assign targets & values** — assign Target names and Target Min/Max show human-meaningful content (option names, dB offsets, pan L/C/R, named pickup alternatives) instead of raw numbers, resolved through the same `SharedParamCatalog` / `SharedParamAccessors` path the individual tone/effect editors use
-    *   **Single shared resolution path** — the Patch Editor, Tree view, and Hardware view all route assign display through one `AssignTargetResolver`, so every surface shows character-for-character identical target names and readable values
-    *   **Context-dependent targets** — targets whose value scope depends on current patch state resolve against live context (e.g. MOD/MFX type sub-lists, and the Modeling pickup selection which follows the selected COSM model)
-    *   **Hierarchical (area-first) target picker** — browse targets by area (PCM1/PCM2, Modeling, AMP, MOD, MFX, Delay/Reverb/Chorus/EQ, Patch/Master/Pickup) or select directly, keyed by the String Target_Key
+    *   **Readable assign targets & values** — assign Target names and Target Min/Max show human-meaningful content (option names, dB offsets, pan L/C/R, named pickup alternatives) instead of raw numbers
+    *   **Single shared resolution path** — Patch Editor, Tree view, and Hardware view show character-for-character identical target names and readable values
+    *   **Context-dependent targets** — targets whose value scope depends on current patch state resolve against live context (e.g. MOD/MFX type sub-lists, Modeling pickup selection)
+    *   **Hierarchical (area-first) target picker** — browse targets by area or select directly
 
-*   **MIDI Integration:** Real-time device communication, SysEx parse/encode, patch request/transmission, system parameters; on iPad, a custom Bluetooth MIDI browser for WIDI / BLE MIDI
-    *   Bulk USER WRITE helpers (`UserPatchBulkWriter` / `HWWriteService`) follow capture-faithful DT1 + EXECUTE/`COMPLET` sequencing (`Docs/Write_SysEx.txt`, `Docs/SysExParsing.md` §6.2.1a)
-    *   Live hardware write e2e (`GR408`) is allowlisted to **USER 09-1 / 09-2** only (saves/restores originals around the run)
+*   **MIDI Integration:** Real-time device communication, SysEx parse/encode, patch request/transmission, system parameters; on iPhone/iPad, a custom Bluetooth MIDI browser for WIDI / BLE MIDI
+    *   Bulk USER WRITE helpers follow capture-faithful DT1 + EXECUTE/`COMPLET` sequencing
+    *   **MIDI map transfer** — Mac/iPad export of HW MIDI controller bindings can embed the current **FCB1010 setup** for iPhone import
 
 *   **FCB1010 Foot Controller:** Separate device with its own tabs, MIDI ports, SwiftData store, SysEx dump codec (Behringer factory firmware), global settings, 10×10 banks/presets, Preset Grid editor, local library with version history, and `.syx` / native / UnO ControlCenter **`.lgp`** import/export. Editor-only preset **name/comment** annotations are remembered by device-parameter fingerprint and restored after retrieve/import when those parameters still match
     *   **Live →GR** — When Live mode is on, presets marked →GR forward Program Change to the GR-55 on its PATCH CH (device PC RX SWITCH must be ON)
     *   **RX PC MAP picker** — From Banks & Presets / Preset Grid, pick a Guitar RX PC MAP entry to fill PC1 (and CC1 when MAP SELECT is PRG), enable →GR, and set name/comment from the map
+    *   **iPhone** — Preset Grid tab + Settings retrieve/write; full FCB Library / Global Settings UI remain Mac/iPad
 
 *   **Help:** In-app Help tab summarizing functionality by sidebar area
 
-*   **Developer Tools (optional sidebar):** Patch SysEx Debug and System SysEx Debug — toggle visibility in Settings
+*   **Developer Tools (optional sidebar):** Patch SysEx Debug, System SysEx Debug, and Assign Catalog Map — toggle visibility under **Settings → Miscellaneous**
 
-*   **Assign Catalog Map Maintenance (sidebar):** A review surface for the committed assign Target → Catalog mapping (`Data/AssignTargetCatalogMap.json`, 535 entries). Browse/filter by Target_Key, name, area, and match status; search the full catalog (unscoped) for a Catalog_Key; apply a match to an entry; validate the edited map; and save back, with a confirmation guard when any entry is still draft-only
+*   **Assign Catalog Map Maintenance (optional sidebar):** A review surface for the committed assign Target → Catalog mapping. Browse/filter by Target_Key, name, area, and match status; search the full catalog; apply a match; validate; and save back
 
 ### Accessibility & User Experience
 
 *   VoiceOver / Dynamic Type / appearance support on primary hardware and navigation surfaces
 *   GR55 View hover (macOS) / press-and-hold (iPad) overlays for tone, effect, and assign cards
 *   Status bar, responsive scaling, smooth animations
-*   Sidebar Text / Icons density toggle
+*   Sidebar Text / Icons density toggle (Mac / iPad)
+*   iPhone: tap-only chrome controls (slides across EDIT/EXIT ignored), pinch-zoom LCD, landscape-safe keyboards for FCB and Select Patch
 
 ## Technology
 
-*   **Swift 6.0** with strict concurrency checking
+*   **Swift 6.0+** with strict concurrency checking
 *   **SwiftUI**
-*   **macOS 26.0+** / **iPadOS 26.0+** (app target deployment currently **26.6**)
+*   **macOS 26.0+** / **iPadOS 26.0+** / **iOS 26.0+** (app target deployment currently **26.6**; iPhone + iPad device family)
 *   **Xcode 26.0+** (file-system synchronized groups)
 *   **SwiftData** for local persistence (separate stores for GR-55 and FCB1010)
 *   **Combine** for reactive MIDI → UI updates
-*   **CoreBluetooth** (iPad) for BLE MIDI when Apple’s system browser is unsuitable
-
+*   **CoreBluetooth** (iPhone / iPad) for BLE MIDI when Apple’s system browser is unsuitable
 
 ### Documentation (`Docs/`)
 
-*   SysEx docs, address maps.
+*   SysEx docs, address maps, and related reference material.
 
 ## Current Functionality
 
-### Main Views (sidebar)
+### Main Views (Mac / iPad sidebar)
 
 1. **GR55 View** — Hardware emulation with play-mode navigation, STRUCT Edit tab, WRITE/EXCHANGE/INITIALIZE, 4-track Looper LCD, Select Patch, control-assign indicators, keyboard/MIDI learn, hover cards, and optional tree
-2. **Patch Editor** — Card UI + foldable editable tree for the live patch
-3. **Library** — Saved configurations, hardware patch list, three-way compare with Select/Active audition, version history, import/export, Rebuild from SysEx, components
-4. **Settings** — MIDI ports (incl. iPad Bluetooth MIDI), HW keyboard/MIDI maps, **Looper Audio I/O** (device bind + OUT/THRU tests on macOS), Load USER Patches, debug-view toggles, version history, card parameters
+2. **Patch Editor** — Card UI + foldable editable tree for the live patch; toolbar Snapshot Save/Load
+3. **Library** — Saved configurations, hardware patch list, three-way compare with Select/Active audition, version history, import destination chooser, Rebuild from SysEx, components
+4. **Settings** — Tabbed: **Connections** (GR-55 MIDI, controller input, Looper duplex I/O on macOS, Load USER Patches, FCB→GR inbound channel filter), **Card Parameters**, **MIDI Mapping** (learn/live map + listen channel filter; export may embed FCB setup for iPhone), **Keyboard Shortcuts**, **Miscellaneous** (version history, SysEx debug + Assign Catalog Map show/hide)
 5. **Help** — In-app functionality summary (kept in sync with this README’s user-facing features)
-6. **Assign Catalog Map** — Review, edit, validate, and save the assign Target → Catalog mapping
+6. **Assign Catalog Map** (optional) — Review, edit, validate, and save the assign Target → Catalog mapping
 7. **Patch / System SysEx Debug** (optional) — Message inspection
 8. **FCB1010** — Global Settings (Live →GR), Banks & Presets / Preset Grid (RX PC MAP), FCB Library (`.syx` / `.lgp`), Device
+
+### Main Views (iPhone tabs)
+
+1. **Display** — Landscape LCD + MIDI/EDIT/EXIT/WRITE
+2. **Editor** — Landscape Edit LCD + PAGE / mod-wheel / EXIT / WRITE
+3. **Tree** — Configuration tree
+4. **FCB** — Preset Grid (startup retrieve)
+5. **Settings** (sheet) — MIDI / FCB / controller / map+FCB import / USER names / FCB write
 
 ### Parsing Capabilities
 
@@ -147,11 +169,9 @@ Enhanced SysEx parser with 7-bit unpacking for general, modeling, PCM, amp/MOD/N
 *   Swift 6 strict concurrency (`@MainActor` / `Sendable`)
 *   JSON-driven field types and address maps
 *   Shared parameter catalog for HW edit, tree, and cards
-*   `AssignTargetResolver` + committed `AssignTargetCatalogMap` as the single assign target/value resolution path across all three surfaces
-*   `GR55StateManager` + `GR55MIDIBridge` separating MIDI from UI
-*   `HWWriteService` + `UserPatchBulkWriter` for USER-slot WRITE / EXCHANGE / INITIALIZE (temp dump rebase, EXECUTE/COMPLETE wait with generation-safe timeouts)
+*   Single assign target/value resolution path across Patch Editor, Tree, and Hardware View
+*   USER-slot WRITE / EXCHANGE / INITIALIZE with capture-faithful DT1 + EXECUTE/COMPLETE sequencing
 *   Separate SwiftData stores for GR-55 library vs FCB1010
-*   Extensive device-grouped automated tests (unit + optional live hardware suites such as GR405–GR408)
 
 ## GitHub
 
