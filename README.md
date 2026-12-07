@@ -15,6 +15,22 @@ A macOS, iPadOS, and iPhone application for editing patches for the Roland GR-55
 3. Scroll to the security message about GR55Configurator and click Open Anyway.
 4. Confirm with your password / Touch ID if prompted.
 
+<!-- GR55_DOWNLOADS_START -->
+## Downloads
+
+| Build | macOS | Arch | Latest package |
+|-------|-------|------|----------------|
+| **Recommended** | 26+ | arm64 | [Latest release](https://github.com/CASouthEast/GR55ConfiguratorReleases/releases/latest) |
+| **Sequoia / Intel** | 15.7+ | universal (`arm64` + `x86_64`) | *Pending first `-x86` publish* |
+
+### Building from source (iOS / iPadOS)
+
+| Target OS | Checkout branch |
+|-----------|-----------------|
+| iOS / iPadOS **26+** | [`main`](https://github.com/CASouthEast/GR55Configurator/tree/main) |
+| iOS / iPadOS **18.7+** (legacy) | [`SequoiaEra`](https://github.com/CASouthEast/GR55Configurator/tree/SequoiaEra) |
+<!-- GR55_DOWNLOADS_END -->
+
 ## Features
 
 ### iPhone (minimal shell)
