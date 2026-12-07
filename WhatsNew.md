@@ -1,3 +1,22 @@
+## What's New (since 0.8.85)
+
+### Library
+- **Type filter order** — Chips follow the HW Display: Modeling → PCM1/2 → Amp → NS → MOD → MFX → Chorus → Delay → Reverb → EQ → Assigns.
+- **Style filter** — Added **SNAPSHOT** alongside LEAD / RHYTHM / OTHER / USER.
+- **Snapshots** — Stored as **Full Patch** under bank SNAPSHOT with a numeric id (e.g. `SNAPSHOT 01-1`). Legacy Snapshot-category rows migrate once. Patch Editor Save/Load moved to the toolbar (popover dialogs); save never USER WRITEs; load applies to the temporary area only.
+- **Import destination chooser** — After picking a file, choose Load into current patch, Save as SNAPSHOT, or Overwrite a USER slot in the Library (no silent new Library IDs). Identical parameter hashes are refused on SNAPSHOT save.
+- **Copy / Duplicate** — Creates a SNAPSHOT-bank item with a numeric id and reference linkage when the source has a slot.
+- **Assigns compare** — Library side focuses the selected Assign slot; Current Device keeps Assign 1–8. Apply still offers the 1–8 destination picker.
+
+### Settings
+- **Tabbed layout** — Connections · Card Parameters · MIDI Mapping · Keyboard Shortcuts · Miscellaneous.
+- **Assign Catalog Map** — Optional sidebar entry; show/hide under Miscellaneous (same pattern as SysEx Debug).
+- **MIDI channel filters** — Listen/learn channel (Omni or Ch 1–16) on MIDI Mapping; FCB → GR inbound channel filter on Connections. Looper Audio I/O remains a single duplex bind.
+
+### Help / docs
+- In-app Help and README updated for Snapshots, Library import, Assign compare, and Settings tabs.
+
+
 ## What's New (since 0.8.84)
 
 ### Looper
