@@ -1,6 +1,8 @@
 # GR55Configurator
 
-A macOS, iPadOS, and iPhone application for editing patches for the Roland GR-55 guitar synthesizer, with first-class support for the Behringer FCB1010 MIDI foot controller. On Mac and iPad the app provides the full visual hardware emulation, card-based patch editor, hierarchical parameter tree, local patch library, and SysEx debugging tools. On iPhone it ships a focused landscape Display / Editor shell plus Tree, FCB Preset Grid, and essential Settings.
+A free macOS, iPadOS, and iPhone application for editing patches for the Roland GR-55 guitar synthesizer, with first-class support for the Behringer FCB1010 MIDI foot controller. 
+On Mac and iPad the app provides the full visual hardware emulation, card-based patch editor, hierarchical parameter tree, local patch library, and SysEx debugging tools. 
+On iPhone it ships a focused landscape Display / Editor shell plus Tree, FCB Preset Grid, and essential Settings.
 
 <p align="center">
   <img src="Docs/GR55Configurator_Mac_Box.png" alt="GR55Configurator UI" width="750">
@@ -23,7 +25,7 @@ A macOS, iPadOS, and iPhone application for editing patches for the Roland GR-55
 | **Recommended** | 26+ | arm64 | [Latest release](https://github.com/CASouthEast/GR55ConfiguratorReleases/releases/latest) |
 | **Sequoia / Intel** | 15.7+ | universal (`arm64` + `x86_64`) | [v0.8.89-x86](https://github.com/CASouthEast/GR55ConfiguratorReleases/releases/tag/v0.8.89-x86) · [DMG](https://github.com/CASouthEast/GR55ConfiguratorReleases/releases/download/v0.8.89-x86/GR55Configurator-0.8.89-x86-11853.dmg) |
 
-### Building from source (iOS / iPadOS) - NOT AVAILABLE YET
+### Building from source (iOS / iPadOS) - NOT AVAILABLE YET...
 
 | Target OS | Checkout branch |
 |-----------|-----------------|
@@ -197,3 +199,62 @@ Repository: https://github.com/CASouthEast/GR55ConfiguratorReleases
 Issue reporting: https://github.com/CASouthEast/GR55ConfiguratorReleases/issues/new/choose
 
 Public project: https://github.com/users/CASouthEast/projects/2
+
+# Disclaimer
+
+This application is an independent, software project intended to provide editing and management capabilities for Roland GR-55 guitar synthesizer patches.
+
+It is not affiliated with, endorsed by, sponsored by, or supported by Roland Corporation.
+
+Roland and GR-55 are trademarks of Roland Corporation. All trademarks and product names belong to their respective owners.
+
+# Warranty and Liability
+
+This software is provided “AS IS”, without warranties of any kind, express or implied.
+
+The developer makes no guarantees regarding the accuracy, reliability, compatibility or suitability of the software for any particular purpose.
+
+Use of this application is entirely at your own risk. In particular:
+
+* Always maintain backups of your original patches before editing or transferring data.
+* The developer cannot guarantee that patch data will be transferred or interpreted correctly.
+* The developer accepts no responsibility for lost, corrupted or modified patch data, equipment malfunction or other damage resulting from use of this application, to the extent permitted by applicable law.
+
+# Compatibility
+
+Compatibility with specific hardware, firmware versions, operating system versions and MIDI interfaces is not guaranteed.
+
+This application is developed independently and is not an official Roland product.
+
+# Intellectual Property
+
+All Roland trademarks, product names, hardware designs and proprietary materials remain the property of their respective owners.
+
+This project does not claim ownership of any Roland intellectual property.
+
+Unless explicitly stated otherwise, no Roland proprietary software, copyrighted factory content or other proprietary materials are distributed with this project.
+
+
+# Licensing
+
+The publicly released source code is distributed under the MIT License.
+
+The MIT License applies only to the source files explicitly included in the public source distribution. It does not automatically apply to unpublished source code, separately distributed binaries, trademarks or third-party components.
+
+The application is made available free of charge.
+
+
+# Contributions
+
+Contributions, suggestions and bug reports are welcome.
+
+Contributions to the public source distribution are subject to the MIT License.
+
+Access to additional private development repositories is granted separately and does not imply public access or redistribution rights to unpublished source code.
+
+
+# Project Status
+
+This is an independently maintained project developed for the GR-55 user community.
+
+There is no commercial relationship with Roland Corporation.
